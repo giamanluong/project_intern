@@ -1,0 +1,15 @@
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.DataLayers\obj\Release\net8.0\SV22T1020008.DataLayers.csproj.AssemblyReference.cache
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.DataLayers\obj\Release\net8.0\SV22T1020008.DataLayers.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.DataLayers\obj\Release\net8.0\SV22T1020008.DataLayers.AssemblyInfoInputs.cache
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.DataLayers\obj\Release\net8.0\SV22T1020008.DataLayers.AssemblyInfo.cs
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.DataLayers\obj\Release\net8.0\SV22T1020008.DataLayers.csproj.CoreCompileInputs.cache
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.DataLayers\bin\Release\net8.0\SV22T1020008.DataLayers.deps.json
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.DataLayers\bin\Release\net8.0\SV22T1020008.DataLayers.dll
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.DataLayers\bin\Release\net8.0\SV22T1020008.DataLayers.pdb
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.DataLayers\bin\Release\net8.0\SV22T1020008.Models.dll
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.DataLayers\bin\Release\net8.0\SV22T1020008.Models.pdb
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.DataLayers\obj\Release\net8.0\SV22T102.11BB5122.Up2Date
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.DataLayers\obj\Release\net8.0\SV22T1020008.DataLayers.dll
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.DataLayers\obj\Release\net8.0\refint\SV22T1020008.DataLayers.dll
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.DataLayers\obj\Release\net8.0\SV22T1020008.DataLayers.pdb
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.DataLayers\obj\Release\net8.0\ref\SV22T1020008.DataLayers.dll

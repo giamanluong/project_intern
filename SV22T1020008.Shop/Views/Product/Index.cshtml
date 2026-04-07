@@ -1,0 +1,101 @@
+@model ProductListViewModel
+@{
+    ViewData["Title"] = "Danh mục mặt hàng";
+}
+<div class="row g-4">
+    <div class="col-lg-3">
+        <div class="section-card sticky-card">
+            <h2 class="h5 mb-3">Tìm kiếm</h2>
+            <form method="get" asp-action="Index">
+                <div class="mb-3">
+                    <label class="form-label">Tên mặt hàng</label>
+                    <input name="searchValue" value="@Model.SearchInput.SearchValue" class="form-control" placeholder="Nhập tên sản phẩm" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Loại hàng</label>
+                    <select name="categoryID" class="form-select" asp-items="Model.Categories"></select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Nhà cung cấp</label>
+                    <select name="supplierID" class="form-select" asp-items="Model.Suppliers"></select>
+                </div>
+                <div class="row g-2">
+                    <div class="col-6">
+                        <label class="form-label">Giá từ</label>
+                        <input type="number" step="1000" min="0" name="minPrice" value="@Model.SearchInput.MinPrice" class="form-control" />
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">Đến</label>
+                        <input type="number" step="1000" min="0" name="maxPrice" value="@Model.SearchInput.MaxPrice" class="form-control" />
+                    </div>
+                </div>
+                <button class="btn btn-dark w-100 mt-3">Lọc sản phẩm</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h1 class="h4 mb-1">Danh mục mặt hàng</h1>
+                <p class="text-muted mb-0">Tìm theo loại hàng, tên hàng và khoảng giá.</p>
+            </div>
+            <span class="text-muted small">@Model.Data.RowCount sản phẩm</span>
+        </div>
+
+        <div class="row g-3">
+            @if (Model.Data.DataItems.Any())
+            {
+                @foreach (var item in Model.Data.DataItems)
+                {
+                    <div class="col-md-6 col-xl-4">
+                        <div class="product-card h-100">
+                            <div class="product-thumb">
+                                <img src="~/images/products/@(string.IsNullOrWhiteSpace(item.Photo) ? "nophoto.png" : item.Photo)" alt="@item.ProductName" class="detail-image" />
+                            </div>
+                            <div class="product-body">
+                                <div class="text-muted small mb-1">@item.CategoryName</div>
+                                <h3 class="product-title">@item.ProductName</h3>
+                                <div class="product-meta">@item.SupplierName</div>
+                                <div class="product-price">@item.Price.ToString("N0") đ</div>
+                                <div class="d-flex gap-2 mt-3">
+                                    <a class="btn btn-outline-dark btn-sm" asp-action="Details" asp-route-id="@item.ProductID" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)">Chi tiết</a>
+                                    @if (User.Identity?.IsAuthenticated == true)
+                                    {
+                                        <form method="post" asp-controller="Cart" asp-action="Add" class="d-inline">
+                                            <input type="hidden" name="productID" value="@item.ProductID" />
+                                            <input type="hidden" name="quantity" value="1" />
+                                            <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-dark btn-sm">Thêm giỏ</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <a class="btn btn-dark btn-sm" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@($"/Product/Details/{item.ProductID}")">Mua ngay</a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12">
+                    <div class="empty-state">
+                        <h3 class="h5">Không tìm thấy sản phẩm phù hợp</h3>
+                        <p class="text-muted mb-0">Hãy thử thay đổi từ khóa hoặc khoảng giá.</p>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @await Html.PartialAsync("_Pager", new PagedResult<dynamic>
+        {
+            Page = Model.Data.Page,
+            PageSize = Model.Data.PageSize,
+            RowCount = Model.Data.RowCount,
+            DataItems = new List<dynamic>()
+        })
+    </div>
+</div>

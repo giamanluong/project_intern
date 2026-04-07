@@ -1,0 +1,73 @@
+@model OrderViewInfo
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+    var details = ViewBag.Details as List<OrderDetailViewInfo> ?? new List<OrderDetailViewInfo>();
+}
+<div class="section-card">
+    <div class="d-flex justify-content-between align-items-start mb-4 flex-wrap gap-3">
+        <div>
+            <h1 class="h4 mb-1">Chi tiết đơn hàng #@Model.OrderID</h1>
+            <p class="text-muted mb-0">Trạng thái hiện tại: <span class="status-badge">@Model.Status.GetDescription()</span></p>
+        </div>
+        <a asp-action="History" class="btn btn-outline-secondary">Quay lại lịch sử</a>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="info-box">
+                <h2 class="h6 mb-3">Thông tin giao hàng</h2>
+                <div class="info-row"><span>Khách hàng</span><strong>@Model.CustomerName</strong></div>
+                <div class="info-row"><span>Email</span><strong>@Model.CustomerEmail</strong></div>
+                <div class="info-row"><span>Số điện thoại</span><strong>@Model.CustomerPhone</strong></div>
+                <div class="info-row"><span>Địa chỉ</span><strong>@Model.DeliveryAddress, @Model.DeliveryProvince</strong></div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="info-box">
+                <h2 class="h6 mb-3">Tiến trình xử lý</h2>
+                <div class="info-row"><span>Ngày đặt</span><strong>@Model.OrderTime.ToString("dd/MM/yyyy HH:mm")</strong></div>
+                <div class="info-row"><span>Ngày duyệt</span><strong>@(Model.AcceptTime?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa xử lý")</strong></div>
+                <div class="info-row"><span>Ngày giao</span><strong>@(Model.ShippedTime?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa giao")</strong></div>
+                <div class="info-row"><span>Kết thúc</span><strong>@(Model.FinishedTime?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa hoàn tất")</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th class="text-center">SL</th>
+                    <th class="text-end">Giá</th>
+                    <th class="text-end">Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in details)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="~/images/products/@(string.IsNullOrWhiteSpace(item.Photo) ? "nophoto.png" : item.Photo)" class="cart-thumb" alt="@item.ProductName" />
+                                <div>
+                                    <div class="fw-semibold">@item.ProductName</div>
+                                    <div class="text-muted small">@item.Unit</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-center">@item.Quantity</td>
+                        <td class="text-end">@item.SalePrice.ToString("N0") đ</td>
+                        <td class="text-end fw-semibold">@((item.Quantity * item.SalePrice).ToString("N0")) đ</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th colspan="3" class="text-end">Tổng cộng</th>
+                    <th class="text-end">@Model.TotalPrice.ToString("N0") đ</th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>

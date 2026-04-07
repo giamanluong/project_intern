@@ -1,0 +1,17 @@
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.BusinessLayers\obj\Release\net8.0\SV22T1020008.BusinessLayers.csproj.AssemblyReference.cache
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.BusinessLayers\obj\Release\net8.0\SV22T1020008.BusinessLayers.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.BusinessLayers\obj\Release\net8.0\SV22T1020008.BusinessLayers.AssemblyInfoInputs.cache
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.BusinessLayers\obj\Release\net8.0\SV22T1020008.BusinessLayers.AssemblyInfo.cs
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.BusinessLayers\obj\Release\net8.0\SV22T1020008.BusinessLayers.csproj.CoreCompileInputs.cache
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.BusinessLayers\bin\Release\net8.0\SV22T1020008.BusinessLayers.deps.json
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.BusinessLayers\bin\Release\net8.0\SV22T1020008.BusinessLayers.dll
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.BusinessLayers\bin\Release\net8.0\SV22T1020008.BusinessLayers.pdb
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.BusinessLayers\bin\Release\net8.0\SV22T1020008.DataLayers.dll
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.BusinessLayers\bin\Release\net8.0\SV22T1020008.Models.dll
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.BusinessLayers\bin\Release\net8.0\SV22T1020008.DataLayers.pdb
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.BusinessLayers\bin\Release\net8.0\SV22T1020008.Models.pdb
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.BusinessLayers\obj\Release\net8.0\SV22T102.B7DFE452.Up2Date
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.BusinessLayers\obj\Release\net8.0\SV22T1020008.BusinessLayers.dll
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.BusinessLayers\obj\Release\net8.0\refint\SV22T1020008.BusinessLayers.dll
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.BusinessLayers\obj\Release\net8.0\SV22T1020008.BusinessLayers.pdb
+C:\Users\baoan\Downloads\TranHuuBaoAnh22T1020008\SV22T1020008.BusinessLayers\obj\Release\net8.0\ref\SV22T1020008.BusinessLayers.dll

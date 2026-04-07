@@ -1,0 +1,72 @@
+@model Product
+@{
+    ViewData["Title"] = "Chi tiết sản phẩm";
+    var attributes = ViewBag.Attributes as List<ProductAttribute> ?? new List<ProductAttribute>();
+    var photos = ViewBag.Photos as List<ProductPhoto> ?? new List<ProductPhoto>();
+    string image = string.IsNullOrWhiteSpace(Model.Photo) ? "nophoto.png" : Model.Photo;
+    string returnUrl = ViewBag.ReturnUrl ?? Url.Action("Index", "Product");
+}
+<div class="section-card">
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="detail-image-wrap mb-3">
+                <img src="~/images/products/@image" alt="@Model.ProductName" class="detail-image" />
+            </div>
+            @if (photos.Any())
+            {
+                <div class="thumb-strip">
+                    <img src="~/images/products/@image" alt="@Model.ProductName" />
+                    @foreach (var item in photos.Where(x => !x.IsHidden))
+                    {
+                        <img src="~/images/products/@item.Photo" alt="@item.Description" />
+                    }
+                </div>
+            }
+        </div>
+        <div class="col-lg-7">
+            <div class="text-muted mb-2">@Model.CategoryName - @Model.SupplierName</div>
+            <h1 class="h3 mb-3">@Model.ProductName</h1>
+            <div class="detail-price mb-3">@Model.Price.ToString("N0") đ</div>
+            <p class="text-muted">@(string.IsNullOrWhiteSpace(Model.ProductDescription) ? "Chưa có mô tả chi tiết cho sản phẩm này." : Model.ProductDescription)</p>
+
+            <div class="detail-info-grid mb-4">
+                <div><span>Đơn vị tính</span><strong>@Model.Unit</strong></div>
+                <div><span>Tình trạng</span><strong>@(Model.IsSelling ? "Đang bán" : "Ngừng bán")</strong></div>
+            </div>
+
+            @if (attributes.Any())
+            {
+                <div class="mb-4">
+                    <h2 class="h6 mb-3">Thuộc tính sản phẩm</h2>
+                    <div class="attribute-list">
+                        @foreach (var attr in attributes.OrderBy(x => x.DisplayOrder))
+                        {
+                            <div class="attribute-row">
+                                <span>@attr.AttributeName</span>
+                                <strong>@attr.AttributeValue</strong>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+
+            <div class="d-flex flex-wrap gap-2">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <form method="post" asp-controller="Cart" asp-action="Add" class="d-flex gap-2 align-items-center flex-wrap">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="productID" value="@Model.ProductID" />
+                        <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
+                        <input type="number" class="form-control quantity-box" name="quantity" value="1" min="1" />
+                        <button type="submit" class="btn btn-dark">Thêm vào giỏ hàng</button>
+                    </form>
+                }
+                else
+                {
+                    <a class="btn btn-dark" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path">Đăng nhập để mua</a>
+                }
+                <a href="@returnUrl" class="btn btn-outline-secondary">Quay lại</a>
+            </div>
+        </div>
+    </div>
+</div>

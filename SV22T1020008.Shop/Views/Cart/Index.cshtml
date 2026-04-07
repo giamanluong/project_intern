@@ -1,0 +1,157 @@
+@model CartViewModel
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+<div class="section-card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h4 mb-1">Giỏ hàng của bạn</h1>
+            <p class="text-muted mb-0">Kiểm tra số lượng trước khi đặt mua hàng.</p>
+        </div>
+        <a asp-controller="Product" asp-action="Index" class="btn btn-outline-secondary">Tiếp tục mua sắm</a>
+    </div>
+
+    @if (Model.Items.Any())
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th class="text-center">Số lượng</th>
+                        <th class="text-end">Đơn giá</th>
+                        <th class="text-end">Thành tiền</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="~/images/products/@(string.IsNullOrWhiteSpace(item.Photo) ? "nophoto.png" : item.Photo)" class="cart-thumb" alt="@item.ProductName" />
+                                    <div>
+                                        <div class="fw-semibold">@item.ProductName</div>
+                                        <div class="text-muted small">@item.Unit</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-center" style="width: 150px;">
+                                <form method="post" asp-action="Update" class="d-flex gap-2 justify-content-center">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="productID" value="@item.ProductID" />
+                                    <input type="number" name="quantity" value="@item.Quantity" min="0" class="form-control form-control-sm quantity-box" />
+                                    <button class="btn btn-sm btn-outline-secondary">Lưu</button>
+                                </form>
+                            </td>
+                            <td class="text-end">@item.SalePrice.ToString("N0") đ</td>
+                            <td class="text-end fw-semibold">@((item.Quantity * item.SalePrice).ToString("N0")) đ</td>
+                            <td class="text-end">
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-danger"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#removeItemModal"
+                                        data-productid="@item.ProductID"
+                                        data-productname="@item.ProductName">
+                                    Xóa
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="cart-summary mt-4">
+            <div>
+                <div class="text-muted">Tổng thanh toán</div>
+                <div class="cart-total">@Model.Total.ToString("N0") đ</div>
+            </div>
+            <div class="d-flex gap-2 flex-wrap justify-content-end">
+                <button type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-toggle="modal"
+                        data-bs-target="#clearCartModal">
+                    Xóa giỏ hàng
+                </button>
+                <a asp-controller="Order" asp-action="Checkout" class="btn btn-dark">Đặt mua hàng</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <h3 class="h5">Giỏ hàng đang trống</h3>
+            <p class="text-muted">Bạn hãy thêm sản phẩm trước khi đặt hàng.</p>
+            <a asp-controller="Product" asp-action="Index" class="btn btn-dark">Xem sản phẩm</a>
+        </div>
+    }
+</div>
+
+<!-- Modal xóa 1 sản phẩm -->
+<div class="modal fade" id="removeItemModal" tabindex="-1" aria-labelledby="removeItemModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-sm rounded-4">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-semibold" id="removeItemModalLabel">Xác nhận xóa sản phẩm</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body pt-2">
+                <p class="mb-0">
+                    Bạn có chắc muốn xóa sản phẩm
+                    <strong id="removeProductName"></strong>
+                    khỏi giỏ hàng không?
+                </p>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Không</button>
+                <form method="post" asp-action="Remove" class="m-0">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="productID" id="removeProductID" />
+                    <button type="submit" class="btn btn-danger">Xóa sản phẩm</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal xóa toàn bộ giỏ hàng -->
+<div class="modal fade" id="clearCartModal" tabindex="-1" aria-labelledby="clearCartModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-sm rounded-4">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-semibold" id="clearCartModalLabel">Xác nhận xóa giỏ hàng</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body pt-2">
+                <p class="mb-0">Bạn có chắc muốn xóa toàn bộ sản phẩm trong giỏ hàng không?</p>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Không</button>
+                <form method="post" asp-action="Clear" class="m-0">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">Xóa giỏ hàng</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const removeItemModal = document.getElementById('removeItemModal');
+            if (removeItemModal) {
+                removeItemModal.addEventListener('show.bs.modal', function (event) {
+                    const button = event.relatedTarget;
+                    const productId = button.getAttribute('data-productid');
+                    const productName = button.getAttribute('data-productname');
+
+                    document.getElementById('removeProductID').value = productId;
+                    document.getElementById('removeProductName').textContent = productName;
+                });
+            }
+        });
+    </script>
+}

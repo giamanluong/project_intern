@@ -1,0 +1,62 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Đặt mua hàng";
+}
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="section-card">
+            <h1 class="h4 mb-4">Thông tin giao hàng</h1>
+            <form method="post" asp-action="Checkout">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="ReceiverName" class="form-label"></label>
+                        <input asp-for="ReceiverName" class="form-control" />
+                        <span asp-validation-for="ReceiverName" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="ReceiverPhone" class="form-label"></label>
+                        <input asp-for="ReceiverPhone" class="form-control" />
+                        <span asp-validation-for="ReceiverPhone" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="DeliveryProvince" class="form-label"></label>
+                        <select asp-for="DeliveryProvince" asp-items="Model.Provinces" class="form-select"></select>
+                        <span asp-validation-for="DeliveryProvince" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="DeliveryAddress" class="form-label"></label>
+                        <input asp-for="DeliveryAddress" class="form-control" />
+                        <span asp-validation-for="DeliveryAddress" class="text-danger small"></span>
+                    </div>
+                </div>
+                <button class="btn btn-dark mt-4">Xác nhận đặt hàng</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="section-card">
+            <h2 class="h5 mb-3">Đơn hàng của bạn</h2>
+            <div class="order-summary-list">
+                @foreach (var item in Model.CartItems)
+                {
+                    <div class="summary-row">
+                        <div>
+                            <strong>@item.ProductName</strong>
+                            <div class="text-muted small">SL: @item.Quantity</div>
+                        </div>
+                        <span>@((item.Quantity * item.SalePrice).ToString("N0")) đ</span>
+                    </div>
+                }
+            </div>
+            <hr />
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="text-muted">Tổng cộng</span>
+                <strong class="h5 mb-0">@Model.Total.ToString("N0") đ</strong>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
