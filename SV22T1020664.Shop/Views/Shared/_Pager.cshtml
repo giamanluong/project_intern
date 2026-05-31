@@ -1,0 +1,84 @@
+﻿@model SV22T1020664.Models.Common.PagedResult<dynamic>
+@{
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+
+    int pageCount = Model.PageSize <= 0 ? 1 : (int)Math.Ceiling((double)Model.RowCount / Model.PageSize);
+    int currentPage = Model.Page <= 0 ? 1 : Model.Page;
+
+    var values = new Dictionary<string, string>();
+    foreach (var key in Context.Request.Query.Keys)
+    {
+        values[key] = Context.Request.Query[key].ToString();
+    }
+
+    int startPage = Math.Max(2, currentPage - 1);
+    int endPage = Math.Min(pageCount - 1, currentPage + 1);
+}
+
+@if (pageCount > 1)
+{
+    <nav>
+        <ul class="pagination justify-content-center mt-4">
+
+            @* Nút lùi *@
+            @{
+                values["page"] = (currentPage - 1).ToString();
+            }
+            <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                <a class="page-link" asp-controller="@currentController" asp-action="@currentAction" asp-all-route-data="values">«</a>
+            </li>
+
+            @* Trang 1 *@
+            @{
+                values["page"] = "1";
+            }
+            <li class="page-item @(currentPage == 1 ? "active" : "")">
+                <a class="page-link" asp-controller="@currentController" asp-action="@currentAction" asp-all-route-data="values">1</a>
+            </li>
+
+            @* ... bên trái *@
+            @if (startPage > 2)
+            {
+                <li class="page-item disabled">
+                    <span class="page-link">...</span>
+                </li>
+            }
+
+            @* Các trang quanh trang hiện tại *@
+            @for (int p = startPage; p <= endPage; p++)
+            {
+                values["page"] = p.ToString();
+                <li class="page-item @(p == currentPage ? "active" : "")">
+                    <a class="page-link" asp-controller="@currentController" asp-action="@currentAction" asp-all-route-data="values">@p</a>
+                </li>
+            }
+
+            @* ... bên phải *@
+            @if (endPage < pageCount - 1)
+            {
+                <li class="page-item disabled">
+                    <span class="page-link">...</span>
+                </li>
+            }
+
+            @* Trang cuối *@
+            @if (pageCount > 1)
+            {
+                values["page"] = pageCount.ToString();
+                <li class="page-item @(currentPage == pageCount ? "active" : "")">
+                    <a class="page-link" asp-controller="@currentController" asp-action="@currentAction" asp-all-route-data="values">@pageCount</a>
+                </li>
+            }
+
+            @* Nút tới *@
+            @{
+                values["page"] = (currentPage + 1).ToString();
+            }
+            <li class="page-item @(currentPage == pageCount ? "disabled" : "")">
+                <a class="page-link" asp-controller="@currentController" asp-action="@currentAction" asp-all-route-data="values">»</a>
+            </li>
+
+        </ul>
+    </nav>
+}
